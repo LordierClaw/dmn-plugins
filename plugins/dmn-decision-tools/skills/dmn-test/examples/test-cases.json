@@ -1,0 +1,59 @@
+[
+  {
+    "name": "VIP customer trong hạn mức — approve",
+    "decisionKey": "LoanApproval",
+    "type": "smoke",
+    "input": {
+      "customerType": "VIP",
+      "amount": 50000,
+      "limit": 100000
+    },
+    "expected": {
+      "resultCode": "FINAL",
+      "nextDecision": null,
+      "requiredData": []
+    }
+  },
+  {
+    "name": "Customer tiêu chuẩn vượt hạn mức — reject",
+    "decisionKey": "LoanApproval",
+    "type": "smoke",
+    "input": {
+      "customerType": "STANDARD",
+      "amount": 200000,
+      "limit": 100000
+    },
+    "expected": {
+      "resultCode": "REJECT",
+      "nextDecision": null
+    }
+  },
+  {
+    "name": "Không có thông tin thu nhập — gather",
+    "decisionKey": "LoanApproval",
+    "type": "regression",
+    "input": {
+      "customerType": "STANDARD",
+      "amount": 50000,
+      "limit": 100000,
+      "incomeVerified": false
+    },
+    "expected": {
+      "resultCode": "GATHER",
+      "requiredData": ["incomeInfo"]
+    }
+  },
+  {
+    "name": "Null customerType — boundary case",
+    "decisionKey": "LoanApproval",
+    "type": "null-case",
+    "input": {
+      "customerType": null,
+      "amount": 50000,
+      "limit": 100000
+    },
+    "expected": {
+      "resultCode": "ERROR"
+    }
+  }
+]

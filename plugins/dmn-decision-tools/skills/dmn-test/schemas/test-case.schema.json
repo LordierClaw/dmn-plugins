@@ -1,0 +1,39 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "TestCase",
+  "description": "A single DMN test case for smoke test or differential test.",
+  "type": "object",
+  "required": ["name", "input", "expected"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Human-readable test case name (Vietnamese or English)"
+    },
+    "decisionKey": {
+      "type": "string",
+      "description": "The decision being tested (optional if testing full flow)"
+    },
+    "type": {
+      "type": "string",
+      "enum": ["smoke", "regression", "differential", "boundary", "null-case"],
+      "description": "Type of test case"
+    },
+    "input": {
+      "type": "object",
+      "description": "Input variables for the decision"
+    },
+    "expected": {
+      "type": "object",
+      "description": "Expected output values"
+    },
+    "approvedMismatch": {
+      "type": "boolean",
+      "default": false,
+      "description": "True if this is a known mismatch that has been explicitly approved"
+    },
+    "mismatchReason": {
+      "type": "string",
+      "description": "If approvedMismatch=true, explains why the mismatch is acceptable"
+    }
+  }
+}

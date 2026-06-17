@@ -1,0 +1,84 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "MigrationReport",
+  "description": "Structured migration analysis report from the dmn-migrate skill.",
+  "type": "object",
+  "required": ["summaryVi", "scope", "businessRules"],
+  "properties": {
+    "summaryVi": {
+      "type": "string",
+      "description": "Vietnamese summary of the migration analysis."
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "javaFiles": { "type": "array", "items": { "type": "string" } },
+        "sqlFiles": { "type": "array", "items": { "type": "string" } },
+        "docs": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "businessRules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "ruleVi", "recommendedTarget", "confidence", "evidence"],
+        "properties": {
+          "id": { "type": "string", "description": "Unique rule ID (e.g., BR-001)" },
+          "ruleVi": { "type": "string", "description": "Vietnamese description of the business rule" },
+          "recommendedTarget": {
+            "type": "string",
+            "enum": ["DMN", "Java", "data-gathering", "input-validation", "orchestration", "unclear"]
+          },
+          "confidence": {
+            "type": "string",
+            "enum": ["HIGH", "MEDIUM", "LOW"]
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["type"],
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": ["JAVA", "SQL", "DB_SCHEMA", "CONFLUENCE", "TEST", "LOG", "ASSUMPTION"]
+                },
+                "file": { "type": "string" },
+                "symbol": { "type": "string" },
+                "lines": { "type": "string" },
+                "quote": { "type": "string" },
+                "confidence": { "type": "string", "enum": ["HIGH", "MEDIUM", "LOW"] },
+                "basisDescription": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "javaResponsibilities": {
+      "type": "array",
+      "description": "Logic that should stay in Java",
+      "items": { "type": "string" }
+    },
+    "dmnCandidateDecisions": {
+      "type": "array",
+      "description": "Proposed DMN decision table names and descriptions",
+      "items": {
+        "type": "object",
+        "properties": {
+          "decisionKey": { "type": "string" },
+          "descriptionVi": { "type": "string" },
+          "rules": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "testStrategy": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "openQuestions": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

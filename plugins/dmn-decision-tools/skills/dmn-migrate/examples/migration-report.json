@@ -1,0 +1,98 @@
+{
+  "summaryVi": "Phân tích CustomerService.java để đề xuất di chuyển logic quyết định sang DMN. Tìm thấy 3 quy tắc nghiệp vụ rõ ràng, 1 quy tắc cần xác nhận thêm.",
+  "scope": {
+    "javaFiles": [
+      "src/main/java/com/example/CustomerService.java",
+      "src/main/java/com/example/LoanEvaluator.java"
+    ],
+    "sqlFiles": [],
+    "docs": ["confluence://pages/123456/loan-approval-spec"]
+  },
+  "businessRules": [
+    {
+      "id": "BR-001",
+      "ruleVi": "Nếu customerType = VIP và amount <= limit thì approve.",
+      "recommendedTarget": "DMN",
+      "confidence": "HIGH",
+      "evidence": [
+        {
+          "type": "JAVA",
+          "file": "src/main/java/com/example/CustomerService.java",
+          "symbol": "checkEligibility",
+          "lines": "120-140",
+          "quote": "if (customerType.equals(\"VIP\") && amount <= limit) { return \"APPROVE\"; }",
+          "confidence": "HIGH"
+        }
+      ]
+    },
+    {
+      "id": "BR-002",
+      "ruleVi": "Nếu thiếu thông tin thu nhập thì cần gather thêm dữ liệu.",
+      "recommendedTarget": "DMN",
+      "confidence": "MEDIUM",
+      "evidence": [
+        {
+          "type": "JAVA",
+          "file": "src/main/java/com/example/LoanEvaluator.java",
+          "symbol": "evaluateIncome",
+          "lines": "55-70",
+          "confidence": "MEDIUM"
+        }
+      ]
+    },
+    {
+      "id": "BR-003",
+      "ruleVi": "Gọi API để lấy lịch sử tín dụng khách hàng.",
+      "recommendedTarget": "data-gathering",
+      "confidence": "HIGH",
+      "evidence": [
+        {
+          "type": "JAVA",
+          "file": "src/main/java/com/example/CustomerService.java",
+          "symbol": "fetchCreditHistory",
+          "lines": "200-220",
+          "quote": "creditHistoryClient.getHistory(customerId)",
+          "confidence": "HIGH"
+        }
+      ]
+    },
+    {
+      "id": "BR-004",
+      "ruleVi": "Logic xử lý lỗi timeout khi gọi credit API.",
+      "recommendedTarget": "Java",
+      "confidence": "HIGH",
+      "evidence": [
+        {
+          "type": "JAVA",
+          "file": "src/main/java/com/example/CustomerService.java",
+          "symbol": "fetchCreditHistory",
+          "lines": "215-225",
+          "confidence": "HIGH"
+        }
+      ]
+    }
+  ],
+  "javaResponsibilities": [
+    "API calls to credit history service",
+    "Retry logic and timeout handling",
+    "Data transformation (DTO mapping)",
+    "Audit logging"
+  ],
+  "dmnCandidateDecisions": [
+    {
+      "decisionKey": "CustomerEligibility",
+      "descriptionVi": "Quyết định khách hàng có đủ điều kiện không dựa trên loại KH và hạn mức.",
+      "rules": ["BR-001", "BR-002"]
+    }
+  ],
+  "testStrategy": [
+    "Viết differential test cho CustomerService.checkEligibility vs DMN CustomerEligibility",
+    "Test case: VIP trong hạn mức → APPROVE",
+    "Test case: STANDARD vượt hạn mức → REJECT",
+    "Test case: Thiếu thu nhập → GATHER"
+  ],
+  "openQuestions": [
+    "BR-002: Thu nhập tối thiểu cụ thể là bao nhiêu? Cần xác nhận với BA.",
+    "CORPORATE customerType có logic riêng không? Không tìm thấy trong code."
+  ]
+}

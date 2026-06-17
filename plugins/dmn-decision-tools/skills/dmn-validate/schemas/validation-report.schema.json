@@ -1,0 +1,60 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ValidationReport",
+  "description": "Structured validation report from dmn-validator or a skill validation pass.",
+  "type": "object",
+  "required": ["status", "issues"],
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": ["PASSED", "FAILED", "MANUAL_REVIEW"],
+      "description": "Overall validation status."
+    },
+    "tool": {
+      "type": "string",
+      "description": "The command that ran (e.g., 'dmn-validator validate-ir'). Null if no tool ran."
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["severity", "code", "message"],
+        "properties": {
+          "severity": {
+            "type": "string",
+            "enum": ["ERROR", "WARNING", "INFO"]
+          },
+          "code": {
+            "type": "string",
+            "description": "Short issue code (e.g., UNKNOWN_NEXT_DECISION)"
+          },
+          "decisionKey": {
+            "type": "string"
+          },
+          "ruleId": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string",
+            "description": "JSON path to the affected element"
+          },
+          "message": {
+            "type": "string",
+            "description": "Human-readable description (Vietnamese preferred)"
+          },
+          "suggestedFix": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "summaryVi": {
+      "type": "string",
+      "description": "Vietnamese summary of the validation result."
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "FEELResult",
+  "description": "Structured answer shape for a FEEL expression proposal from the dmn-feel skill.",
+  "type": "object",
+  "required": ["cellType", "feel", "explanationVi", "compatibility"],
+  "properties": {
+    "cellType": {
+      "type": "string",
+      "enum": ["inputExpression", "inputEntry", "outputEntry", "literalExpression"],
+      "description": "The cell context where this expression is used."
+    },
+    "inputExpression": {
+      "type": "string",
+      "description": "The inputExpression this entry is evaluated against (if applicable)."
+    },
+    "feel": {
+      "type": "string",
+      "description": "The proposed FEEL expression."
+    },
+    "explanationVi": {
+      "type": "string",
+      "description": "Vietnamese explanation of what the expression does."
+    },
+    "compatibility": {
+      "type": "object",
+      "required": ["level", "status"],
+      "properties": {
+        "level": {
+          "type": "string",
+          "enum": ["L0", "L1", "L2", "L3", "L4"],
+          "description": "Compatibility level (L0=basic, L4=advanced)."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["supported", "unknown", "not-supported-yet"],
+          "description": "Support status in the custom engine."
+        },
+        "warnings": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Vietnamese warnings about compatibility."
+        }
+      }
+    },
+    "testCases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "input", "expected"],
+        "properties": {
+          "name": { "type": "string" },
+          "input": { "type": "object" },
+          "expected": {}
+        }
+      }
+    }
+  }
+}

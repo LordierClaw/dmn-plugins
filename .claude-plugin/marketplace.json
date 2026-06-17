@@ -1,0 +1,19 @@
+{
+  "name": "dmn-ai-tools",
+  "owner": {
+    "name": "DMN Platform Team",
+    "email": "dmn-platform@example.com"
+  },
+  "description": "Claude Code marketplace for DMN, FEEL, dmn-js, validation, testing, and migration workflows.",
+  "version": "0.1.0",
+  "plugins": [
+    {
+      "name": "dmn-decision-tools",
+      "source": "./plugins/dmn-decision-tools",
+      "description": "Skills and workflow guidance for FEEL authoring, DMN validation, test generation, and Java/SQL-to-DMN migration.",
+      "version": "0.1.0",
+      "category": "development",
+      "tags": ["dmn", "feel", "dmn-js", "decision-table", "migration", "java", "sql", "testing"]
+    }
+  ]
+}
