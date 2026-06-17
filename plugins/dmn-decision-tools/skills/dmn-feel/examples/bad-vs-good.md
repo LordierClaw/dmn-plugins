@@ -73,4 +73,3 @@ items.type contains "fragile"
 ```feel
 some item in items satisfies item.type = "fragile"
 ```
-⚠️ Note: `some/satisfies` is L3 — unknown support in custom engine. Verify before using.

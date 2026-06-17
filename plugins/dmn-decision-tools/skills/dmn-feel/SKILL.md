@@ -21,7 +21,7 @@ You help write and review FEEL expressions for DMN decision tables, dmn-js, and 
    - `outputEntry`: literal expression (e.g., `"APPROVE"`, `["incomeInfo"]`)
    - `literalExpression`: full FEEL expression (e.g., `customerType = "VIP"`)
 
-3. **Never claim engine support** unless the feature is marked `supported` in [engine-compatibility.md](../../docs/dmn-conventions/engine-compatibility.md). Always warn for `unknown` or `not-supported-yet` features.
+3. **Warn for L4 features only** (`date()`, `duration()`, `context merge`, custom functions). L0–L3 basic FEEL are fully supported by the custom engine — no compatibility warning needed. Always warn for any `unknown` or `not-supported-yet` feature.
 
 4. **Never claim validation passed** unless `dmn-validator` actually ran successfully.
 

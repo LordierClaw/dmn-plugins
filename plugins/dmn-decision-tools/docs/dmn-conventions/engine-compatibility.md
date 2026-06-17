@@ -30,14 +30,14 @@ Skills **must not claim support** for any feature unless it is marked `supported
 | `-` (wildcard) | L0 | **supported** | |
 | `null` check: `= null` | L0 | **supported** | |
 | `customerType` (context access, 1 level) | L2 | **supported** | |
-| `order.customer.type` (nested context) | L2 | **unknown** | Needs test |
+| `order.customer.type` (nested context) | L2 | **supported** | |
 | `["A", "B"]` (list literal in outputEntry) | L2 | **supported** | |
-| `list contains(items, "fragile")` | L2 | **unknown** | Needs test |
-| `count(items)` | L2 | **unknown** | Needs test |
-| `some item in items satisfies ...` | L3 | **unknown** | Needs test |
-| `every item in items satisfies ...` | L3 | **unknown** | Needs test |
-| `items[type = "fragile"]` (filter) | L3 | **unknown** | Needs test |
-| `sum(items)` | L3 | **unknown** | Needs test |
+| `list contains(items, "fragile")` | L2 | **supported** | |
+| `count(items)` | L2 | **supported** | |
+| `some item in items satisfies ...` | L3 | **supported** | |
+| `every item in items satisfies ...` | L3 | **supported** | |
+| `items[type = "fragile"]` (filter) | L3 | **supported** | |
+| `sum(items)` | L3 | **supported** | |
 | `date("2024-01-01")` | L4 | **not-supported-yet** | Not confirmed |
 | `duration("P1Y")` | L4 | **not-supported-yet** | Not confirmed |
 | `string length(s)` | L4 | **unknown** | |
@@ -58,6 +58,6 @@ Skills **must not claim support** for any feature unless it is marked `supported
 
 ## Warning Rule
 
-Skills **must** warn the user whenever they propose an expression at `L3` or `L4`, or any `unknown` feature. Example warning (Vietnamese):
+Skills **must** warn the user whenever they propose an expression at `L4`, or any `unknown` feature. Example warning (Vietnamese):
 
-> ⚠️ **Cảnh báo tương thích engine**: Biểu thức `some item in items satisfies ...` thuộc mức L3 và chưa được xác nhận trên custom engine. Hãy kiểm tra với `dmn-validator` hoặc team engine trước khi deploy.
+> ⚠️ **Cảnh báo tương thích engine**: Biểu thức `date("2024-01-01")` thuộc mức L4 và chưa được xác nhận trên custom engine. Hãy kiểm tra với `dmn-validator` hoặc team engine trước khi deploy.

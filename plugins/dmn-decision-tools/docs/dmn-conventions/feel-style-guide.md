@@ -132,8 +132,8 @@ customerName != null and customerName != ""
 
 ## Camunda FEEL vs Standard FEEL
 
-The custom engine is **Camunda-like** but may not support all Camunda extensions. Always check [`engine-compatibility.md`](engine-compatibility.md) before using:
+The custom engine supports **L0–L3 FEEL** in full. Always check [`engine-compatibility.md`](engine-compatibility.md) before using **L4** features:
 - Temporal expressions (`date()`, `duration()`)
 - Context merge (`context merge`)
 - Custom functions
-- `string length()`, `substring()` and other built-in functions
+- `string length()`, `substring()` and other advanced built-in functions

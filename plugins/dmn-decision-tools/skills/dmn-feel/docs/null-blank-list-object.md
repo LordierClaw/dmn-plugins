@@ -68,7 +68,7 @@ items[1].type
 |---|---|---|
 | `!= null` | L0 | supported |
 | `!= ""` | L0 | supported |
-| `"fragile" in tags` | L2 | unknown — test before use |
-| `count(items)` | L2 | unknown — test before use |
-| `some item in items satisfies ...` | L3 | unknown — test before use |
-| `items[type = "fragile"]` (filter) | L3 | unknown — test before use |
+| `"fragile" in tags` | L2 | supported |
+| `count(items)` | L2 | supported |
+| `some item in items satisfies ...` | L3 | supported |
+| `items[type = "fragile"]` (filter) | L3 | supported |
