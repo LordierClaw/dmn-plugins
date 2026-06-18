@@ -1,0 +1,24 @@
+{
+  "name": "dmn-validator-cli",
+  "version": "0.1.0",
+  "description": "DMN IR and XML validator CLI",
+  "license": "MIT",
+  "bin": {
+    "dmn-validator": "./bin/dmn-validator"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch"
+  },
+  "dependencies": {
+    "commander": "^12.1.0",
+    "dmn-builder-cli": "file:../dmn-builder-cli"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.4.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

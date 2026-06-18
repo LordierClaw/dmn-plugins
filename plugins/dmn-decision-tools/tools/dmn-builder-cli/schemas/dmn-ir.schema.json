@@ -1,0 +1,176 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://dmn-platform/schemas/dmn-ir.schema.json",
+  "title": "DMN_IR",
+  "description": "DMN Intermediate Representation v1.0 — normalized format for dmn-builder-cli.",
+  "type": "object",
+  "required": ["kind", "version", "metadata", "decisions"],
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "type": "string",
+      "const": "DMN_IR",
+      "description": "Must be 'DMN_IR'."
+    },
+    "version": {
+      "type": "string",
+      "const": "1.0",
+      "description": "Schema version."
+    },
+    "metadata": {
+      "type": "object",
+      "required": ["name", "namespace"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "namespace": { "type": "string", "minLength": 1, "format": "uri" },
+        "description": { "type": "string" }
+      }
+    },
+    "settings": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "dmnVersion": { "type": "string", "enum": ["1.3"], "default": "1.3" },
+        "defaultHitPolicy": {
+          "type": "string",
+          "enum": ["FIRST", "UNIQUE", "ANY", "COLLECT", "RULE ORDER"],
+          "default": "FIRST"
+        },
+        "feelDialect": { "type": "string", "default": "camunda-like" },
+        "outputLanguage": { "type": "string", "default": "vi" }
+      }
+    },
+    "inputData": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "variable": { "type": "string" },
+          "type": { "type": "string" }
+        }
+      }
+    },
+    "decisions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "key", "name", "type", "inputs", "outputs", "rules"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "key": { "type": "string", "minLength": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "type": { "type": "string", "enum": ["decisionTable", "literalExpression"] },
+          "hitPolicy": {
+            "type": "string",
+            "enum": ["FIRST", "UNIQUE", "ANY", "COLLECT", "RULE ORDER"]
+          },
+          "requiredInputs": {
+            "type": "array",
+            "items": { "type": "string" },
+            "default": []
+          },
+          "requiredDecisions": {
+            "type": "array",
+            "items": { "type": "string" },
+            "default": []
+          },
+          "inputs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["id", "label", "expression"],
+              "additionalProperties": false,
+              "properties": {
+                "id": { "type": "string", "minLength": 1 },
+                "label": { "type": "string", "minLength": 1 },
+                "expression": { "type": "string", "minLength": 1 },
+                "typeRef": { "type": "string" }
+              }
+            }
+          },
+          "outputs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["id", "name"],
+              "additionalProperties": false,
+              "properties": {
+                "id": { "type": "string", "minLength": 1 },
+                "name": { "type": "string", "minLength": 1 },
+                "typeRef": { "type": "string" }
+              }
+            }
+          },
+          "rules": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "conditions", "outputs"],
+              "additionalProperties": false,
+              "properties": {
+                "id": { "type": "string", "minLength": 1 },
+                "description": { "type": "string" },
+                "conditions": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": { "type": "string" }
+                },
+                "outputs": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": { "type": "string" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "graph": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "rootDecisions": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["from", "to"],
+            "additionalProperties": false,
+            "properties": {
+              "from": { "type": "string" },
+              "to": { "type": "string" },
+              "type": { "type": "string", "enum": ["NEXT"] },
+              "condition": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "layout": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "strategy": { "type": "string", "enum": ["auto-grid"], "default": "auto-grid" },
+        "direction": { "type": "string", "enum": ["LR", "TB"], "default": "LR" }
+      }
+    },
+    "tests": {
+      "type": "array",
+      "items": { "type": "object" }
+    }
+  }
+}

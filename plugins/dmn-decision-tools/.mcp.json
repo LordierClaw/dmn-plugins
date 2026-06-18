@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "dmn-builder": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/servers/dmn-builder-mcp/dist/index.js"],
+      "env": {
+        "DMN_PLUGIN_ROOT": "${CLAUDE_PLUGIN_ROOT}",
+        "DMN_PROJECT_DIR": "${CLAUDE_PROJECT_DIR}"
+      }
+    }
+  }
+}

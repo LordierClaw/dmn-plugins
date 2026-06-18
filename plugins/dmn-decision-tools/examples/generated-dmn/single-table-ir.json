@@ -1,0 +1,114 @@
+{
+  "kind": "DMN_IR",
+  "version": "1.0",
+  "metadata": {
+    "id": "Definitions_Customer_Risk_Approval",
+    "name": "Customer Risk Approval",
+    "namespace": "https://example.local/dmn/customer-risk"
+  },
+  "settings": {
+    "dmnVersion": "1.3",
+    "defaultHitPolicy": "FIRST",
+    "feelDialect": "camunda-like",
+    "outputLanguage": "vi"
+  },
+  "inputData": [],
+  "decisions": [
+    {
+      "id": "Decision_D1_RISK_CHECK",
+      "key": "D1_RISK_CHECK",
+      "name": "Risk Check",
+      "type": "decisionTable",
+      "hitPolicy": "FIRST",
+      "requiredInputs": [],
+      "requiredDecisions": [],
+      "inputs": [
+        {
+          "id": "Input_D1_RISK_CHECK_0",
+          "label": "customerType",
+          "expression": "customerType",
+          "typeRef": "string"
+        },
+        {
+          "id": "Input_D1_RISK_CHECK_1",
+          "label": "amount",
+          "expression": "amount",
+          "typeRef": "number"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "Output_D1_RISK_CHECK_resultCode",
+          "name": "resultCode",
+          "typeRef": "string"
+        },
+        {
+          "id": "Output_D1_RISK_CHECK_reason",
+          "name": "reason",
+          "typeRef": "string"
+        }
+      ],
+      "rules": [
+        {
+          "id": "R1",
+          "description": "VIP customer within limit — approve",
+          "conditions": [
+            "\"VIP\"",
+            "<= 100000000"
+          ],
+          "outputs": [
+            "\"FINAL\"",
+            "\"VIP approved\""
+          ]
+        },
+        {
+          "id": "R2",
+          "description": "Standard customer, check amount",
+          "conditions": [
+            "\"STANDARD\"",
+            "<= 50000000"
+          ],
+          "outputs": [
+            "\"FINAL\"",
+            "\"Standard approved\""
+          ]
+        },
+        {
+          "id": "R3",
+          "description": "Any customer exceeding limit",
+          "conditions": [
+            "-",
+            "> 100000000"
+          ],
+          "outputs": [
+            "\"REJECT\"",
+            "\"Exceeds max limit\""
+          ]
+        },
+        {
+          "id": "R4",
+          "description": "Null/unknown customer type",
+          "conditions": [
+            "null",
+            "-"
+          ],
+          "outputs": [
+            "\"REJECT\"",
+            "\"Unknown customer type\""
+          ]
+        }
+      ]
+    }
+  ],
+  "graph": {
+    "rootDecisions": [
+      "D1_RISK_CHECK"
+    ],
+    "edges": []
+  },
+  "layout": {
+    "strategy": "auto-grid",
+    "direction": "LR"
+  },
+  "tests": []
+}

@@ -1,0 +1,127 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://dmn-platform/schemas/simple-dmn.schema.json",
+  "title": "SimpleDMN",
+  "description": "Simple DMN authoring format. More compact than DMN IR. Normalized by dmn-builder normalize.",
+  "type": "object",
+  "required": ["name", "namespace", "decisions"],
+  "additionalProperties": true,
+  "properties": {
+    "name": { "type": "string", "minLength": 1 },
+    "namespace": { "type": "string", "minLength": 1 },
+    "feelDialect": { "type": "string", "default": "camunda-like" },
+    "defaultHitPolicy": { "type": "string", "enum": ["FIRST", "UNIQUE", "ANY", "COLLECT", "RULE ORDER"] },
+    "root": { "type": "string", "description": "Single root decision key" },
+    "roots": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Multiple root decision keys"
+    },
+    "decisions": {
+      "type": "object",
+      "description": "Map of decisionKey → decision definition",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["name", "inputs", "outputs", "rules"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "hitPolicy": { "type": "string", "enum": ["FIRST", "UNIQUE", "ANY", "COLLECT", "RULE ORDER"] },
+          "inputs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "description": "Shorthand: { label: 'expression:typeRef' }",
+                  "minProperties": 1,
+                  "maxProperties": 1,
+                  "additionalProperties": { "type": "string" }
+                },
+                {
+                  "type": "object",
+                  "description": "Expanded input clause",
+                  "required": ["label", "expression"],
+                  "properties": {
+                    "id": { "type": "string" },
+                    "label": { "type": "string" },
+                    "expression": { "type": "string" },
+                    "typeRef": { "type": "string" }
+                  }
+                }
+              ]
+            }
+          },
+          "outputs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "oneOf": [
+                { "type": "string", "description": "Shorthand: 'name:typeRef'" },
+                {
+                  "type": "object",
+                  "description": "Expanded output clause",
+                  "required": ["name"],
+                  "properties": {
+                    "id": { "type": "string" },
+                    "name": { "type": "string" },
+                    "typeRef": { "type": "string" }
+                  }
+                }
+              ]
+            }
+          },
+          "rules": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "when", "then"],
+              "properties": {
+                "id": { "type": "string" },
+                "description": { "type": "string" },
+                "when": {
+                  "type": "object",
+                  "description": "Map of inputLabel → FEEL unary-test",
+                  "additionalProperties": { "type": "string" }
+                },
+                "then": {
+                  "type": "object",
+                  "description": "Map of outputName → FEEL literal expression",
+                  "additionalProperties": { "type": "string" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "graph": {
+      "oneOf": [
+        {
+          "type": "array",
+          "description": "Shorthand YAML: ['D1 -> D2: condition']",
+          "items": { "type": "string" }
+        },
+        {
+          "type": "object",
+          "description": "Expanded graph",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["from", "to"],
+                "properties": {
+                  "from": { "type": "string" },
+                  "to": { "type": "string" },
+                  "type": { "type": "string" },
+                  "condition": { "type": "string" }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

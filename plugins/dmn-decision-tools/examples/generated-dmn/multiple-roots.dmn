@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions
+  xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/"
+  xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/"
+  xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/"
+  xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/"
+  id="Definitions_Order_Processing_Multiple_Independent_Roots"
+  name="Order Processing — Multiple Independent Roots"
+  namespace="https://example.local/dmn/multiple-roots">
+
+  <decision id="Decision_D_PRICE_DECISION" name="Price Decision">
+    <decisionTable id="DecisionTable_D_PRICE_DECISION" hitPolicy="FIRST">
+      <input id="Input_D_PRICE_DECISION_0" label="orderType">
+        <inputExpression id="InputExpression_D_PRICE_DECISION_0" typeRef="string">
+          <text>orderType</text>
+        </inputExpression>
+      </input>
+      <input id="Input_D_PRICE_DECISION_1" label="quantity">
+        <inputExpression id="InputExpression_D_PRICE_DECISION_1" typeRef="number">
+          <text>quantity</text>
+        </inputExpression>
+      </input>
+      <output id="Output_D_PRICE_DECISION_discount" name="discount" typeRef="number"/>
+      <output id="Output_D_PRICE_DECISION_priceCategory" name="priceCategory" typeRef="string"/>
+      <rule id="Rule_D_PRICE_DECISION_R1">
+        <inputEntry id="InputEntry_Rule_D_PRICE_DECISION_R1_0"><text>"BULK"</text></inputEntry>
+        <inputEntry id="InputEntry_Rule_D_PRICE_DECISION_R1_1"><text>&gt;= 100</text></inputEntry>
+        <outputEntry id="OutputEntry_Rule_D_PRICE_DECISION_R1_0"><text>0.2</text></outputEntry>
+        <outputEntry id="OutputEntry_Rule_D_PRICE_DECISION_R1_1"><text>"BULK_DISCOUNT"</text></outputEntry>
+      </rule>
+      <rule id="Rule_D_PRICE_DECISION_R2">
+        <inputEntry id="InputEntry_Rule_D_PRICE_DECISION_R2_0"><text>"RETAIL"</text></inputEntry>
+        <inputEntry id="InputEntry_Rule_D_PRICE_DECISION_R2_1"><text>-</text></inputEntry>
+        <outputEntry id="OutputEntry_Rule_D_PRICE_DECISION_R2_0"><text>0</text></outputEntry>
+        <outputEntry id="OutputEntry_Rule_D_PRICE_DECISION_R2_1"><text>"RETAIL"</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+
+  <decision id="Decision_D_ROUTING_DECISION" name="Routing Decision">
+    <decisionTable id="DecisionTable_D_ROUTING_DECISION" hitPolicy="FIRST">
+      <input id="Input_D_ROUTING_DECISION_0" label="deliveryZone">
+        <inputExpression id="InputExpression_D_ROUTING_DECISION_0" typeRef="string">
+          <text>deliveryZone</text>
+        </inputExpression>
+      </input>
+      <input id="Input_D_ROUTING_DECISION_1" label="priority">
+        <inputExpression id="InputExpression_D_ROUTING_DECISION_1" typeRef="string">
+          <text>priority</text>
+        </inputExpression>
+      </input>
+      <output id="Output_D_ROUTING_DECISION_warehouse" name="warehouse" typeRef="string"/>
+      <output id="Output_D_ROUTING_DECISION_estimatedDays" name="estimatedDays" typeRef="number"/>
+      <rule id="Rule_D_ROUTING_DECISION_R1">
+        <inputEntry id="InputEntry_Rule_D_ROUTING_DECISION_R1_0"><text>"NORTH"</text></inputEntry>
+        <inputEntry id="InputEntry_Rule_D_ROUTING_DECISION_R1_1"><text>"EXPRESS"</text></inputEntry>
+        <outputEntry id="OutputEntry_Rule_D_ROUTING_DECISION_R1_0"><text>"HN_EXPRESS"</text></outputEntry>
+        <outputEntry id="OutputEntry_Rule_D_ROUTING_DECISION_R1_1"><text>1</text></outputEntry>
+      </rule>
+      <rule id="Rule_D_ROUTING_DECISION_R2">
+        <inputEntry id="InputEntry_Rule_D_ROUTING_DECISION_R2_0"><text>"SOUTH"</text></inputEntry>
+        <inputEntry id="InputEntry_Rule_D_ROUTING_DECISION_R2_1"><text>-</text></inputEntry>
+        <outputEntry id="OutputEntry_Rule_D_ROUTING_DECISION_R2_0"><text>"HCM_STANDARD"</text></outputEntry>
+        <outputEntry id="OutputEntry_Rule_D_ROUTING_DECISION_R2_1"><text>3</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+
+  <decision id="Decision_D_NOTIFICATION_DECISION" name="Notification Decision">
+    <decisionTable id="DecisionTable_D_NOTIFICATION_DECISION" hitPolicy="FIRST">
+      <input id="Input_D_NOTIFICATION_DECISION_0" label="customerPreference">
+        <inputExpression id="InputExpression_D_NOTIFICATION_DECISION_0" typeRef="string">
+          <text>customerPreference</text>
+        </inputExpression>
+      </input>
+      <input id="Input_D_NOTIFICATION_DECISION_1" label="orderValue">
+        <inputExpression id="InputExpression_D_NOTIFICATION_DECISION_1" typeRef="number">
+          <text>orderValue</text>
+        </inputExpression>
+      </input>
+      <output id="Output_D_NOTIFICATION_DECISION_channel" name="channel" typeRef="string"/>
+      <output id="Output_D_NOTIFICATION_DECISION_template" name="template" typeRef="string"/>
+      <rule id="Rule_D_NOTIFICATION_DECISION_R1">
+        <inputEntry id="InputEntry_Rule_D_NOTIFICATION_DECISION_R1_0"><text>"SMS"</text></inputEntry>
+        <inputEntry id="InputEntry_Rule_D_NOTIFICATION_DECISION_R1_1"><text>&gt; 1000000</text></inputEntry>
+        <outputEntry id="OutputEntry_Rule_D_NOTIFICATION_DECISION_R1_0"><text>"SMS"</text></outputEntry>
+        <outputEntry id="OutputEntry_Rule_D_NOTIFICATION_DECISION_R1_1"><text>"HIGH_VALUE_SMS"</text></outputEntry>
+      </rule>
+      <rule id="Rule_D_NOTIFICATION_DECISION_R2">
+        <inputEntry id="InputEntry_Rule_D_NOTIFICATION_DECISION_R2_0"><text>-</text></inputEntry>
+        <inputEntry id="InputEntry_Rule_D_NOTIFICATION_DECISION_R2_1"><text>-</text></inputEntry>
+        <outputEntry id="OutputEntry_Rule_D_NOTIFICATION_DECISION_R2_0"><text>"EMAIL"</text></outputEntry>
+        <outputEntry id="OutputEntry_Rule_D_NOTIFICATION_DECISION_R2_1"><text>"STANDARD_EMAIL"</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram id="DMNDiagram_1">
+      <dmndi:DMNShape id="DMNShape_Decision_D_NOTIFICATION_DECISION" dmnElementRef="Decision_D_NOTIFICATION_DECISION">
+        <dc:Bounds x="380" y="80" width="180" height="80"/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="DMNShape_Decision_D_PRICE_DECISION" dmnElementRef="Decision_D_PRICE_DECISION">
+        <dc:Bounds x="380" y="240" width="180" height="80"/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="DMNShape_Decision_D_ROUTING_DECISION" dmnElementRef="Decision_D_ROUTING_DECISION">
+        <dc:Bounds x="380" y="400" width="180" height="80"/>
+      </dmndi:DMNShape>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>

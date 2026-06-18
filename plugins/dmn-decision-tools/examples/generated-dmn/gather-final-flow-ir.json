@@ -1,0 +1,184 @@
+{
+  "kind": "DMN_IR",
+  "version": "1.0",
+  "metadata": {
+    "id": "Definitions_Loan_Approval",
+    "name": "Loan Approval",
+    "namespace": "https://example.local/dmn/loan-approval"
+  },
+  "settings": {
+    "dmnVersion": "1.3",
+    "defaultHitPolicy": "FIRST",
+    "feelDialect": "camunda-like",
+    "outputLanguage": "vi"
+  },
+  "inputData": [],
+  "decisions": [
+    {
+      "id": "Decision_D1_CHECK_REQUIRED_DATA",
+      "key": "D1_CHECK_REQUIRED_DATA",
+      "name": "Check Required Data",
+      "type": "decisionTable",
+      "hitPolicy": "FIRST",
+      "requiredInputs": [],
+      "requiredDecisions": [],
+      "inputs": [
+        {
+          "id": "Input_D1_CHECK_REQUIRED_DATA_0",
+          "label": "amount",
+          "expression": "amount",
+          "typeRef": "number"
+        },
+        {
+          "id": "Input_D1_CHECK_REQUIRED_DATA_1",
+          "label": "incomeInfo",
+          "expression": "additionalData.incomeInfo",
+          "typeRef": "context"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "Output_D1_CHECK_REQUIRED_DATA_resultCode",
+          "name": "resultCode",
+          "typeRef": "string"
+        },
+        {
+          "id": "Output_D1_CHECK_REQUIRED_DATA_requiredData",
+          "name": "requiredData",
+          "typeRef": "list"
+        },
+        {
+          "id": "Output_D1_CHECK_REQUIRED_DATA_nextDecision",
+          "name": "nextDecision",
+          "typeRef": "string"
+        },
+        {
+          "id": "Output_D1_CHECK_REQUIRED_DATA_reason",
+          "name": "reason",
+          "typeRef": "string"
+        }
+      ],
+      "rules": [
+        {
+          "id": "R1",
+          "description": "Large amount but missing income info — gather",
+          "conditions": [
+            "> 50000000",
+            "null"
+          ],
+          "outputs": [
+            "\"GATHER\"",
+            "[\"incomeInfo\"]",
+            "\"D1_CHECK_REQUIRED_DATA\"",
+            "\"Cần thêm thông tin thu nhập cho khoản vay lớn\""
+          ]
+        },
+        {
+          "id": "R2",
+          "description": "Has income info — proceed to final",
+          "conditions": [
+            "-",
+            "!= null"
+          ],
+          "outputs": [
+            "\"FINAL_READY\"",
+            "[]",
+            "\"D2_FINAL_DECISION\"",
+            "\"Đủ dữ liệu để xét duyệt\""
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Decision_D2_FINAL_DECISION",
+      "key": "D2_FINAL_DECISION",
+      "name": "Final Decision",
+      "type": "decisionTable",
+      "hitPolicy": "FIRST",
+      "requiredInputs": [],
+      "requiredDecisions": [],
+      "inputs": [
+        {
+          "id": "Input_D2_FINAL_DECISION_0",
+          "label": "amount",
+          "expression": "amount",
+          "typeRef": "number"
+        },
+        {
+          "id": "Input_D2_FINAL_DECISION_1",
+          "label": "riskScore",
+          "expression": "additionalData.riskScore",
+          "typeRef": "number"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "Output_D2_FINAL_DECISION_resultCode",
+          "name": "resultCode",
+          "typeRef": "string"
+        },
+        {
+          "id": "Output_D2_FINAL_DECISION_reason",
+          "name": "reason",
+          "typeRef": "string"
+        }
+      ],
+      "rules": [
+        {
+          "id": "R1",
+          "description": "Low risk, within limit — approve",
+          "conditions": [
+            "<= 100000000",
+            "<= 70"
+          ],
+          "outputs": [
+            "\"FINAL\"",
+            "\"Phê duyệt — rủi ro thấp\""
+          ]
+        },
+        {
+          "id": "R2",
+          "description": "High risk score — reject",
+          "conditions": [
+            "-",
+            "> 70"
+          ],
+          "outputs": [
+            "\"REJECT\"",
+            "\"Từ chối — điểm rủi ro cao\""
+          ]
+        },
+        {
+          "id": "R3",
+          "description": "Amount exceeds limit — reject",
+          "conditions": [
+            "> 100000000",
+            "-"
+          ],
+          "outputs": [
+            "\"REJECT\"",
+            "\"Từ chối — vượt hạn mức tối đa\""
+          ]
+        }
+      ]
+    }
+  ],
+  "graph": {
+    "rootDecisions": [
+      "D1_CHECK_REQUIRED_DATA"
+    ],
+    "edges": [
+      {
+        "from": "D1_CHECK_REQUIRED_DATA",
+        "to": "D2_FINAL_DECISION",
+        "type": "NEXT",
+        "condition": "resultCode = \"FINAL_READY\""
+      }
+    ]
+  },
+  "layout": {
+    "strategy": "auto-grid",
+    "direction": "LR"
+  },
+  "tests": []
+}

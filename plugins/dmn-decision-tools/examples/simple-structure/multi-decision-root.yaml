@@ -1,0 +1,104 @@
+name: Loan Final Decision — Multi-Input
+namespace: https://example.local/dmn/multi-decision-root
+feelDialect: camunda-like
+root: D_FINAL_DECISION
+
+decisions:
+  D_CUSTOMER_SEGMENT:
+    name: Customer Segment
+    hitPolicy: FIRST
+    inputs:
+      - customerType: customerType:string
+      - loyaltyYears: loyaltyYears:number
+    outputs:
+      - segment:string
+    rules:
+      - id: R1
+        when:
+          customerType: '"VIP"'
+          loyaltyYears: '>= 5'
+        then:
+          segment: '"PREMIUM"'
+      - id: R2
+        when:
+          customerType: '"VIP"'
+          loyaltyYears: '< 5'
+        then:
+          segment: '"STANDARD_VIP"'
+      - id: R3
+        when:
+          customerType: '-'
+          loyaltyYears: '-'
+        then:
+          segment: '"STANDARD"'
+
+  D_RISK_SCORE:
+    name: Risk Score
+    hitPolicy: FIRST
+    inputs:
+      - debtRatio: debtRatio:number
+      - hasCollateral: hasCollateral:boolean
+    outputs:
+      - riskLevel:string
+    rules:
+      - id: R1
+        when:
+          debtRatio: '<= 0.3'
+          hasCollateral: 'true'
+        then:
+          riskLevel: '"LOW"'
+      - id: R2
+        when:
+          debtRatio: '<= 0.5'
+          hasCollateral: '-'
+        then:
+          riskLevel: '"MEDIUM"'
+      - id: R3
+        when:
+          debtRatio: '> 0.5'
+          hasCollateral: '-'
+        then:
+          riskLevel: '"HIGH"'
+
+  D_FINAL_DECISION:
+    name: Final Loan Decision
+    hitPolicy: FIRST
+    inputs:
+      - segment: segment:string
+      - riskLevel: riskLevel:string
+    outputs:
+      - resultCode:string
+      - reason:string
+    rules:
+      - id: R1
+        when:
+          segment: '"PREMIUM"'
+          riskLevel: '"LOW"'
+        then:
+          resultCode: '"FINAL"'
+          reason: '"Premium + Low risk — approved"'
+      - id: R2
+        when:
+          segment: '"PREMIUM"'
+          riskLevel: '"MEDIUM"'
+        then:
+          resultCode: '"FINAL"'
+          reason: '"Premium + Medium risk — approved"'
+      - id: R3
+        when:
+          segment: '-'
+          riskLevel: '"HIGH"'
+        then:
+          resultCode: '"REJECT"'
+          reason: '"High risk — rejected"'
+      - id: R4
+        when:
+          segment: '"STANDARD"'
+          riskLevel: '"MEDIUM"'
+        then:
+          resultCode: '"REJECT"'
+          reason: '"Standard + Medium risk — rejected"'
+
+graph:
+  - D_CUSTOMER_SEGMENT -> D_FINAL_DECISION: always
+  - D_RISK_SCORE -> D_FINAL_DECISION: always

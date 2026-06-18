@@ -1,0 +1,47 @@
+name: Customer Risk Approval
+namespace: https://example.local/dmn/customer-risk
+feelDialect: camunda-like
+
+decisions:
+  D1_RISK_CHECK:
+    name: Risk Check
+    hitPolicy: FIRST
+    inputs:
+      - customerType: customerType:string
+      - amount: amount:number
+    outputs:
+      - resultCode:string
+      - reason:string
+    rules:
+      - id: R1
+        description: VIP customer within limit — approve
+        when:
+          customerType: '"VIP"'
+          amount: '<= 100000000'
+        then:
+          resultCode: '"FINAL"'
+          reason: '"VIP approved"'
+      - id: R2
+        description: Standard customer, check amount
+        when:
+          customerType: '"STANDARD"'
+          amount: '<= 50000000'
+        then:
+          resultCode: '"FINAL"'
+          reason: '"Standard approved"'
+      - id: R3
+        description: Any customer exceeding limit
+        when:
+          customerType: '-'
+          amount: '> 100000000'
+        then:
+          resultCode: '"REJECT"'
+          reason: '"Exceeds max limit"'
+      - id: R4
+        description: Null/unknown customer type
+        when:
+          customerType: 'null'
+          amount: '-'
+        then:
+          resultCode: '"REJECT"'
+          reason: '"Unknown customer type"'

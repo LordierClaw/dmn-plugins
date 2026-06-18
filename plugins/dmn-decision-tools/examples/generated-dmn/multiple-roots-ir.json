@@ -1,0 +1,208 @@
+{
+  "kind": "DMN_IR",
+  "version": "1.0",
+  "metadata": {
+    "id": "Definitions_Order_Processing_Multiple_Independent_Roots",
+    "name": "Order Processing — Multiple Independent Roots",
+    "namespace": "https://example.local/dmn/multiple-roots"
+  },
+  "settings": {
+    "dmnVersion": "1.3",
+    "defaultHitPolicy": "FIRST",
+    "feelDialect": "camunda-like",
+    "outputLanguage": "vi"
+  },
+  "inputData": [],
+  "decisions": [
+    {
+      "id": "Decision_D_PRICE_DECISION",
+      "key": "D_PRICE_DECISION",
+      "name": "Price Decision",
+      "type": "decisionTable",
+      "hitPolicy": "FIRST",
+      "requiredInputs": [],
+      "requiredDecisions": [],
+      "inputs": [
+        {
+          "id": "Input_D_PRICE_DECISION_0",
+          "label": "orderType",
+          "expression": "orderType",
+          "typeRef": "string"
+        },
+        {
+          "id": "Input_D_PRICE_DECISION_1",
+          "label": "quantity",
+          "expression": "quantity",
+          "typeRef": "number"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "Output_D_PRICE_DECISION_discount",
+          "name": "discount",
+          "typeRef": "number"
+        },
+        {
+          "id": "Output_D_PRICE_DECISION_priceCategory",
+          "name": "priceCategory",
+          "typeRef": "string"
+        }
+      ],
+      "rules": [
+        {
+          "id": "R1",
+          "conditions": [
+            "\"BULK\"",
+            ">= 100"
+          ],
+          "outputs": [
+            "0.2",
+            "\"BULK_DISCOUNT\""
+          ]
+        },
+        {
+          "id": "R2",
+          "conditions": [
+            "\"RETAIL\"",
+            "-"
+          ],
+          "outputs": [
+            "0",
+            "\"RETAIL\""
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Decision_D_ROUTING_DECISION",
+      "key": "D_ROUTING_DECISION",
+      "name": "Routing Decision",
+      "type": "decisionTable",
+      "hitPolicy": "FIRST",
+      "requiredInputs": [],
+      "requiredDecisions": [],
+      "inputs": [
+        {
+          "id": "Input_D_ROUTING_DECISION_0",
+          "label": "deliveryZone",
+          "expression": "deliveryZone",
+          "typeRef": "string"
+        },
+        {
+          "id": "Input_D_ROUTING_DECISION_1",
+          "label": "priority",
+          "expression": "priority",
+          "typeRef": "string"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "Output_D_ROUTING_DECISION_warehouse",
+          "name": "warehouse",
+          "typeRef": "string"
+        },
+        {
+          "id": "Output_D_ROUTING_DECISION_estimatedDays",
+          "name": "estimatedDays",
+          "typeRef": "number"
+        }
+      ],
+      "rules": [
+        {
+          "id": "R1",
+          "conditions": [
+            "\"NORTH\"",
+            "\"EXPRESS\""
+          ],
+          "outputs": [
+            "\"HN_EXPRESS\"",
+            "1"
+          ]
+        },
+        {
+          "id": "R2",
+          "conditions": [
+            "\"SOUTH\"",
+            "-"
+          ],
+          "outputs": [
+            "\"HCM_STANDARD\"",
+            "3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Decision_D_NOTIFICATION_DECISION",
+      "key": "D_NOTIFICATION_DECISION",
+      "name": "Notification Decision",
+      "type": "decisionTable",
+      "hitPolicy": "FIRST",
+      "requiredInputs": [],
+      "requiredDecisions": [],
+      "inputs": [
+        {
+          "id": "Input_D_NOTIFICATION_DECISION_0",
+          "label": "customerPreference",
+          "expression": "customerPreference",
+          "typeRef": "string"
+        },
+        {
+          "id": "Input_D_NOTIFICATION_DECISION_1",
+          "label": "orderValue",
+          "expression": "orderValue",
+          "typeRef": "number"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "Output_D_NOTIFICATION_DECISION_channel",
+          "name": "channel",
+          "typeRef": "string"
+        },
+        {
+          "id": "Output_D_NOTIFICATION_DECISION_template",
+          "name": "template",
+          "typeRef": "string"
+        }
+      ],
+      "rules": [
+        {
+          "id": "R1",
+          "conditions": [
+            "\"SMS\"",
+            "> 1000000"
+          ],
+          "outputs": [
+            "\"SMS\"",
+            "\"HIGH_VALUE_SMS\""
+          ]
+        },
+        {
+          "id": "R2",
+          "conditions": [
+            "-",
+            "-"
+          ],
+          "outputs": [
+            "\"EMAIL\"",
+            "\"STANDARD_EMAIL\""
+          ]
+        }
+      ]
+    }
+  ],
+  "graph": {
+    "rootDecisions": [
+      "D_PRICE_DECISION",
+      "D_ROUTING_DECISION",
+      "D_NOTIFICATION_DECISION"
+    ],
+    "edges": []
+  },
+  "layout": {
+    "strategy": "auto-grid",
+    "direction": "LR"
+  },
+  "tests": []
+}

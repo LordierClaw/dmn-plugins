@@ -1,0 +1,247 @@
+{
+  "kind": "DMN_IR",
+  "version": "1.0",
+  "metadata": {
+    "id": "Definitions_Loan_Final_Decision_Multi_Input",
+    "name": "Loan Final Decision — Multi-Input",
+    "namespace": "https://example.local/dmn/multi-decision-root"
+  },
+  "settings": {
+    "dmnVersion": "1.3",
+    "defaultHitPolicy": "FIRST",
+    "feelDialect": "camunda-like",
+    "outputLanguage": "vi"
+  },
+  "inputData": [],
+  "decisions": [
+    {
+      "id": "Decision_D_CUSTOMER_SEGMENT",
+      "key": "D_CUSTOMER_SEGMENT",
+      "name": "Customer Segment",
+      "type": "decisionTable",
+      "hitPolicy": "FIRST",
+      "requiredInputs": [],
+      "requiredDecisions": [],
+      "inputs": [
+        {
+          "id": "Input_D_CUSTOMER_SEGMENT_0",
+          "label": "customerType",
+          "expression": "customerType",
+          "typeRef": "string"
+        },
+        {
+          "id": "Input_D_CUSTOMER_SEGMENT_1",
+          "label": "loyaltyYears",
+          "expression": "loyaltyYears",
+          "typeRef": "number"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "Output_D_CUSTOMER_SEGMENT_segment",
+          "name": "segment",
+          "typeRef": "string"
+        }
+      ],
+      "rules": [
+        {
+          "id": "R1",
+          "conditions": [
+            "\"VIP\"",
+            ">= 5"
+          ],
+          "outputs": [
+            "\"PREMIUM\""
+          ]
+        },
+        {
+          "id": "R2",
+          "conditions": [
+            "\"VIP\"",
+            "< 5"
+          ],
+          "outputs": [
+            "\"STANDARD_VIP\""
+          ]
+        },
+        {
+          "id": "R3",
+          "conditions": [
+            "-",
+            "-"
+          ],
+          "outputs": [
+            "\"STANDARD\""
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Decision_D_RISK_SCORE",
+      "key": "D_RISK_SCORE",
+      "name": "Risk Score",
+      "type": "decisionTable",
+      "hitPolicy": "FIRST",
+      "requiredInputs": [],
+      "requiredDecisions": [],
+      "inputs": [
+        {
+          "id": "Input_D_RISK_SCORE_0",
+          "label": "debtRatio",
+          "expression": "debtRatio",
+          "typeRef": "number"
+        },
+        {
+          "id": "Input_D_RISK_SCORE_1",
+          "label": "hasCollateral",
+          "expression": "hasCollateral",
+          "typeRef": "boolean"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "Output_D_RISK_SCORE_riskLevel",
+          "name": "riskLevel",
+          "typeRef": "string"
+        }
+      ],
+      "rules": [
+        {
+          "id": "R1",
+          "conditions": [
+            "<= 0.3",
+            "true"
+          ],
+          "outputs": [
+            "\"LOW\""
+          ]
+        },
+        {
+          "id": "R2",
+          "conditions": [
+            "<= 0.5",
+            "-"
+          ],
+          "outputs": [
+            "\"MEDIUM\""
+          ]
+        },
+        {
+          "id": "R3",
+          "conditions": [
+            "> 0.5",
+            "-"
+          ],
+          "outputs": [
+            "\"HIGH\""
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Decision_D_FINAL_DECISION",
+      "key": "D_FINAL_DECISION",
+      "name": "Final Loan Decision",
+      "type": "decisionTable",
+      "hitPolicy": "FIRST",
+      "requiredInputs": [],
+      "requiredDecisions": [],
+      "inputs": [
+        {
+          "id": "Input_D_FINAL_DECISION_0",
+          "label": "segment",
+          "expression": "segment",
+          "typeRef": "string"
+        },
+        {
+          "id": "Input_D_FINAL_DECISION_1",
+          "label": "riskLevel",
+          "expression": "riskLevel",
+          "typeRef": "string"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "Output_D_FINAL_DECISION_resultCode",
+          "name": "resultCode",
+          "typeRef": "string"
+        },
+        {
+          "id": "Output_D_FINAL_DECISION_reason",
+          "name": "reason",
+          "typeRef": "string"
+        }
+      ],
+      "rules": [
+        {
+          "id": "R1",
+          "conditions": [
+            "\"PREMIUM\"",
+            "\"LOW\""
+          ],
+          "outputs": [
+            "\"FINAL\"",
+            "\"Premium + Low risk — approved\""
+          ]
+        },
+        {
+          "id": "R2",
+          "conditions": [
+            "\"PREMIUM\"",
+            "\"MEDIUM\""
+          ],
+          "outputs": [
+            "\"FINAL\"",
+            "\"Premium + Medium risk — approved\""
+          ]
+        },
+        {
+          "id": "R3",
+          "conditions": [
+            "-",
+            "\"HIGH\""
+          ],
+          "outputs": [
+            "\"REJECT\"",
+            "\"High risk — rejected\""
+          ]
+        },
+        {
+          "id": "R4",
+          "conditions": [
+            "\"STANDARD\"",
+            "\"MEDIUM\""
+          ],
+          "outputs": [
+            "\"REJECT\"",
+            "\"Standard + Medium risk — rejected\""
+          ]
+        }
+      ]
+    }
+  ],
+  "graph": {
+    "rootDecisions": [
+      "D_FINAL_DECISION"
+    ],
+    "edges": [
+      {
+        "from": "D_CUSTOMER_SEGMENT",
+        "to": "D_FINAL_DECISION",
+        "type": "NEXT",
+        "condition": "always"
+      },
+      {
+        "from": "D_RISK_SCORE",
+        "to": "D_FINAL_DECISION",
+        "type": "NEXT",
+        "condition": "always"
+      }
+    ]
+  },
+  "layout": {
+    "strategy": "auto-grid",
+    "direction": "LR"
+  },
+  "tests": []
+}

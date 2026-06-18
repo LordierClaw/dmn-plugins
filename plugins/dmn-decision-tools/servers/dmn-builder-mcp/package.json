@@ -1,0 +1,23 @@
+{
+  "name": "dmn-builder-mcp",
+  "version": "0.1.0",
+  "description": "MCP server wrapping dmn-builder-cli for Claude Code integration",
+  "license": "MIT",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "dmn-builder-cli": "file:../dmn-builder-cli"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.4.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

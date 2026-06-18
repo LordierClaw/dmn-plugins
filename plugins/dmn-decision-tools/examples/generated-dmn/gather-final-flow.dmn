@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions
+  xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/"
+  xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/"
+  xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/"
+  xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/"
+  id="Definitions_Loan_Approval"
+  name="Loan Approval"
+  namespace="https://example.local/dmn/loan-approval">
+
+  <decision id="Decision_D1_CHECK_REQUIRED_DATA" name="Check Required Data">
+    <decisionTable id="DecisionTable_D1_CHECK_REQUIRED_DATA" hitPolicy="FIRST">
+      <input id="Input_D1_CHECK_REQUIRED_DATA_0" label="amount">
+        <inputExpression id="InputExpression_D1_CHECK_REQUIRED_DATA_0" typeRef="number">
+          <text>amount</text>
+        </inputExpression>
+      </input>
+      <input id="Input_D1_CHECK_REQUIRED_DATA_1" label="incomeInfo">
+        <inputExpression id="InputExpression_D1_CHECK_REQUIRED_DATA_1" typeRef="context">
+          <text>additionalData.incomeInfo</text>
+        </inputExpression>
+      </input>
+      <output id="Output_D1_CHECK_REQUIRED_DATA_resultCode" name="resultCode" typeRef="string"/>
+      <output id="Output_D1_CHECK_REQUIRED_DATA_requiredData" name="requiredData" typeRef="list"/>
+      <output id="Output_D1_CHECK_REQUIRED_DATA_nextDecision" name="nextDecision" typeRef="string"/>
+      <output id="Output_D1_CHECK_REQUIRED_DATA_reason" name="reason" typeRef="string"/>
+      <rule id="Rule_D1_CHECK_REQUIRED_DATA_R1">
+        <description>Large amount but missing income info — gather</description>
+        <inputEntry id="InputEntry_Rule_D1_CHECK_REQUIRED_DATA_R1_0"><text>&gt; 50000000</text></inputEntry>
+        <inputEntry id="InputEntry_Rule_D1_CHECK_REQUIRED_DATA_R1_1"><text>null</text></inputEntry>
+        <outputEntry id="OutputEntry_Rule_D1_CHECK_REQUIRED_DATA_R1_0"><text>"GATHER"</text></outputEntry>
+        <outputEntry id="OutputEntry_Rule_D1_CHECK_REQUIRED_DATA_R1_1"><text>["incomeInfo"]</text></outputEntry>
+        <outputEntry id="OutputEntry_Rule_D1_CHECK_REQUIRED_DATA_R1_2"><text>"D1_CHECK_REQUIRED_DATA"</text></outputEntry>
+        <outputEntry id="OutputEntry_Rule_D1_CHECK_REQUIRED_DATA_R1_3"><text>"Cần thêm thông tin thu nhập cho khoản vay lớn"</text></outputEntry>
+      </rule>
+      <rule id="Rule_D1_CHECK_REQUIRED_DATA_R2">
+        <description>Has income info — proceed to final</description>
+        <inputEntry id="InputEntry_Rule_D1_CHECK_REQUIRED_DATA_R2_0"><text>-</text></inputEntry>
+        <inputEntry id="InputEntry_Rule_D1_CHECK_REQUIRED_DATA_R2_1"><text>!= null</text></inputEntry>
+        <outputEntry id="OutputEntry_Rule_D1_CHECK_REQUIRED_DATA_R2_0"><text>"FINAL_READY"</text></outputEntry>
+        <outputEntry id="OutputEntry_Rule_D1_CHECK_REQUIRED_DATA_R2_1"><text>[]</text></outputEntry>
+        <outputEntry id="OutputEntry_Rule_D1_CHECK_REQUIRED_DATA_R2_2"><text>"D2_FINAL_DECISION"</text></outputEntry>
+        <outputEntry id="OutputEntry_Rule_D1_CHECK_REQUIRED_DATA_R2_3"><text>"Đủ dữ liệu để xét duyệt"</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+
+  <decision id="Decision_D2_FINAL_DECISION" name="Final Decision">
+    <decisionTable id="DecisionTable_D2_FINAL_DECISION" hitPolicy="FIRST">
+      <input id="Input_D2_FINAL_DECISION_0" label="amount">
+        <inputExpression id="InputExpression_D2_FINAL_DECISION_0" typeRef="number">
+          <text>amount</text>
+        </inputExpression>
+      </input>
+      <input id="Input_D2_FINAL_DECISION_1" label="riskScore">
+        <inputExpression id="InputExpression_D2_FINAL_DECISION_1" typeRef="number">
+          <text>additionalData.riskScore</text>
+        </inputExpression>
+      </input>
+      <output id="Output_D2_FINAL_DECISION_resultCode" name="resultCode" typeRef="string"/>
+      <output id="Output_D2_FINAL_DECISION_reason" name="reason" typeRef="string"/>
+      <rule id="Rule_D2_FINAL_DECISION_R1">
+        <description>Low risk, within limit — approve</description>
+        <inputEntry id="InputEntry_Rule_D2_FINAL_DECISION_R1_0"><text>&lt;= 100000000</text></inputEntry>
+        <inputEntry id="InputEntry_Rule_D2_FINAL_DECISION_R1_1"><text>&lt;= 70</text></inputEntry>
+        <outputEntry id="OutputEntry_Rule_D2_FINAL_DECISION_R1_0"><text>"FINAL"</text></outputEntry>
+        <outputEntry id="OutputEntry_Rule_D2_FINAL_DECISION_R1_1"><text>"Phê duyệt — rủi ro thấp"</text></outputEntry>
+      </rule>
+      <rule id="Rule_D2_FINAL_DECISION_R2">
+        <description>High risk score — reject</description>
+        <inputEntry id="InputEntry_Rule_D2_FINAL_DECISION_R2_0"><text>-</text></inputEntry>
+        <inputEntry id="InputEntry_Rule_D2_FINAL_DECISION_R2_1"><text>&gt; 70</text></inputEntry>
+        <outputEntry id="OutputEntry_Rule_D2_FINAL_DECISION_R2_0"><text>"REJECT"</text></outputEntry>
+        <outputEntry id="OutputEntry_Rule_D2_FINAL_DECISION_R2_1"><text>"Từ chối — điểm rủi ro cao"</text></outputEntry>
+      </rule>
+      <rule id="Rule_D2_FINAL_DECISION_R3">
+        <description>Amount exceeds limit — reject</description>
+        <inputEntry id="InputEntry_Rule_D2_FINAL_DECISION_R3_0"><text>&gt; 100000000</text></inputEntry>
+        <inputEntry id="InputEntry_Rule_D2_FINAL_DECISION_R3_1"><text>-</text></inputEntry>
+        <outputEntry id="OutputEntry_Rule_D2_FINAL_DECISION_R3_0"><text>"REJECT"</text></outputEntry>
+        <outputEntry id="OutputEntry_Rule_D2_FINAL_DECISION_R3_1"><text>"Từ chối — vượt hạn mức tối đa"</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram id="DMNDiagram_1">
+      <dmndi:DMNShape id="DMNShape_Decision_D1_CHECK_REQUIRED_DATA" dmnElementRef="Decision_D1_CHECK_REQUIRED_DATA">
+        <dc:Bounds x="380" y="80" width="180" height="80"/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="DMNShape_Decision_D2_FINAL_DECISION" dmnElementRef="Decision_D2_FINAL_DECISION">
+        <dc:Bounds x="380" y="240" width="180" height="80"/>
+      </dmndi:DMNShape>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>

@@ -1,0 +1,82 @@
+name: Freight FEEL Demo
+namespace: https://example.local/dmn/feel-heavy
+feelDialect: camunda-like
+
+decisions:
+  D_FREIGHT_CHECK:
+    name: Freight Check
+    hitPolicy: FIRST
+    inputs:
+      - tags: tags:list
+      - items: items:list
+      - customerName: customerName:string
+      - totalWeight: totalWeight:number
+    outputs:
+      - resultCode:string
+      - reason:string
+    rules:
+      - id: R1
+        description: Has fragile items — special handling (some/satisfies L3)
+        when:
+          tags: 'list contains(tags, "fragile")'
+          items: '-'
+          customerName: '-'
+          totalWeight: '-'
+        then:
+          resultCode: '"SPECIAL_HANDLING"'
+          reason: '"Có hàng dễ vỡ — cần đóng gói đặc biệt"'
+
+      - id: R2
+        description: All items heavy — freight surcharge (every/satisfies L3)
+        when:
+          tags: '-'
+          items: 'every item in items satisfies item.weight > 5'
+          customerName: '-'
+          totalWeight: '-'
+        then:
+          resultCode: '"FREIGHT_SURCHARGE"'
+          reason: '"Toàn bộ hàng nặng — phụ thu phí vận chuyển"'
+
+      - id: R3
+        description: Some fragile items in list (some/satisfies L3)
+        when:
+          tags: '-'
+          items: 'some item in items satisfies item.type = "fragile"'
+          customerName: '-'
+          totalWeight: '-'
+        then:
+          resultCode: '"SPECIAL_HANDLING"'
+          reason: '"Có item dễ vỡ trong danh sách"'
+
+      - id: R4
+        description: Customer name not null and not blank
+        when:
+          tags: '-'
+          items: '-'
+          customerName: 'customerName != null and customerName != ""'
+          totalWeight: '> 0'
+        then:
+          resultCode: '"STANDARD"'
+          reason: '"Vận chuyển tiêu chuẩn"'
+
+      - id: R5
+        description: Heavy total weight range check
+        when:
+          tags: '-'
+          items: '-'
+          customerName: '-'
+          totalWeight: '[50..500]'
+        then:
+          resultCode: '"OVERWEIGHT_CHECK"'
+          reason: '"Cần xác nhận tải trọng"'
+
+      - id: R6
+        description: count() of items > 0 (L2)
+        when:
+          tags: '-'
+          items: 'count(items) > 0'
+          customerName: '-'
+          totalWeight: '-'
+        then:
+          resultCode: '"HAS_ITEMS"'
+          reason: '"Đơn hàng có ít nhất 1 sản phẩm"'

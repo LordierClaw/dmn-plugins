@@ -1,0 +1,76 @@
+name: Loan Approval
+namespace: https://example.local/dmn/loan-approval
+feelDialect: camunda-like
+root: D1_CHECK_REQUIRED_DATA
+
+decisions:
+  D1_CHECK_REQUIRED_DATA:
+    name: Check Required Data
+    hitPolicy: FIRST
+    inputs:
+      - amount: amount:number
+      - incomeInfo: additionalData.incomeInfo:context
+    outputs:
+      - resultCode:string
+      - requiredData:list
+      - nextDecision:string
+      - reason:string
+    rules:
+      - id: R1
+        description: Large amount but missing income info — gather
+        when:
+          amount: '> 50000000'
+          incomeInfo: 'null'
+        then:
+          resultCode: '"GATHER"'
+          requiredData: '["incomeInfo"]'
+          nextDecision: '"D1_CHECK_REQUIRED_DATA"'
+          reason: '"Cần thêm thông tin thu nhập cho khoản vay lớn"'
+      - id: R2
+        description: Has income info — proceed to final
+        when:
+          amount: '-'
+          incomeInfo: '!= null'
+        then:
+          resultCode: '"FINAL_READY"'
+          requiredData: '[]'
+          nextDecision: '"D2_FINAL_DECISION"'
+          reason: '"Đủ dữ liệu để xét duyệt"'
+
+  D2_FINAL_DECISION:
+    name: Final Decision
+    hitPolicy: FIRST
+    inputs:
+      - amount: amount:number
+      - riskScore: additionalData.riskScore:number
+    outputs:
+      - resultCode:string
+      - reason:string
+    rules:
+      - id: R1
+        description: Low risk, within limit — approve
+        when:
+          amount: '<= 100000000'
+          riskScore: '<= 70'
+        then:
+          resultCode: '"FINAL"'
+          reason: '"Phê duyệt — rủi ro thấp"'
+      - id: R2
+        description: High risk score — reject
+        when:
+          amount: '-'
+          riskScore: '> 70'
+        then:
+          resultCode: '"REJECT"'
+          reason: '"Từ chối — điểm rủi ro cao"'
+      - id: R3
+        description: Amount exceeds limit — reject
+        when:
+          amount: '> 100000000'
+          riskScore: '-'
+        then:
+          resultCode: '"REJECT"'
+          reason: '"Từ chối — vượt hạn mức tối đa"'
+
+graph:
+  - D1_CHECK_REQUIRED_DATA -> D2_FINAL_DECISION: resultCode = "FINAL_READY"

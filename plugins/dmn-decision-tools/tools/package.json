@@ -1,0 +1,17 @@
+{
+  "name": "dmn-tools-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Workspace root for dmn-decision-tools TypeScript packages",
+  "workspaces": [
+    "dmn-builder-cli",
+    "dmn-validator-cli",
+    "dmn-test-harness",
+    "../servers/dmn-builder-mcp"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "test": "cd dmn-builder-cli && npm test",
+    "e2e": "cd .. && bash tools/test-e2e.sh"
+  }
+}

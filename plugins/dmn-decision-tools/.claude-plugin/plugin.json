@@ -1,14 +1,15 @@
 {
   "name": "dmn-decision-tools",
   "displayName": "DMN Decision Tools",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "DMN and FEEL skills for Claude Code-style workflows. Generates Vietnamese user-facing answers from English skill instructions.",
   "author": {
     "name": "DMN Platform Team",
     "email": "dmn-platform@example.com"
   },
   "license": "UNLICENSED",
-  "keywords": ["dmn", "feel", "dmn-js", "decision-table", "validation", "migration"],
+  "keywords": ["dmn", "feel", "dmn-js", "decision-table", "validation", "migration", "ir-converter"],
   "skills": "./skills/",
-  "hooks": "./hooks/hooks.json"
+  "hooks": "./hooks/hooks.json",
+  "mcpConfig": "./.mcp.json"
 }

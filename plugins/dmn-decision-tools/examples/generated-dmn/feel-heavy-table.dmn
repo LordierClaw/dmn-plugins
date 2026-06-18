@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions
+  xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/"
+  xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/"
+  xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/"
+  xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/"
+  id="Definitions_Freight_FEEL_Demo"
+  name="Freight FEEL Demo"
+  namespace="https://example.local/dmn/feel-heavy">
+
+  <decision id="Decision_D_FREIGHT_CHECK" name="Freight Check">
+    <decisionTable id="DecisionTable_D_FREIGHT_CHECK" hitPolicy="FIRST">
+      <input id="Input_D_FREIGHT_CHECK_0" label="tags">
+        <inputExpression id="InputExpression_D_FREIGHT_CHECK_0" typeRef="list">
+          <text>tags</text>
+        </inputExpression>
+      </input>
+      <input id="Input_D_FREIGHT_CHECK_1" label="items">
+        <inputExpression id="InputExpression_D_FREIGHT_CHECK_1" typeRef="list">
+          <text>items</text>
+        </inputExpression>
+      </input>
+      <input id="Input_D_FREIGHT_CHECK_2" label="customerName">
+        <inputExpression id="InputExpression_D_FREIGHT_CHECK_2" typeRef="string">
+          <text>customerName</text>
+        </inputExpression>
+      </input>
+      <input id="Input_D_FREIGHT_CHECK_3" label="totalWeight">
+        <inputExpression id="InputExpression_D_FREIGHT_CHECK_3" typeRef="number">
+          <text>totalWeight</text>
+        </inputExpression>
+      </input>
+      <output id="Output_D_FREIGHT_CHECK_resultCode" name="resultCode" typeRef="string"/>
+      <output id="Output_D_FREIGHT_CHECK_reason" name="reason" typeRef="string"/>
+      <rule id="Rule_D_FREIGHT_CHECK_R1">
+        <description>Has fragile items — special handling (some/satisfies L3)</description>
+        <inputEntry id="InputEntry_Rule_D_FREIGHT_CHECK_R1_0"><text>list contains(tags, "fragile")</text></inputEntry>
+        <inputEntry id="InputEntry_Rule_D_FREIGHT_CHECK_R1_1"><text>-</text></inputEntry>
+        <inputEntry id="InputEntry_Rule_D_FREIGHT_CHECK_R1_2"><text>-</text></inputEntry>
+        <inputEntry id="InputEntry_Rule_D_FREIGHT_CHECK_R1_3"><text>-</text></inputEntry>
+        <outputEntry id="OutputEntry_Rule_D_FREIGHT_CHECK_R1_0"><text>"SPECIAL_HANDLING"</text></outputEntry>
+        <outputEntry id="OutputEntry_Rule_D_FREIGHT_CHECK_R1_1"><text>"Có hàng dễ vỡ — cần đóng gói đặc biệt"</text></outputEntry>
+      </rule>
+      <rule id="Rule_D_FREIGHT_CHECK_R2">
+        <description>All items heavy — freight surcharge (every/satisfies L3)</description>
+        <inputEntry id="InputEntry_Rule_D_FREIGHT_CHECK_R2_0"><text>-</text></inputEntry>
+        <inputEntry id="InputEntry_Rule_D_FREIGHT_CHECK_R2_1"><text>every item in items satisfies item.weight &gt; 5</text></inputEntry>
+        <inputEntry id="InputEntry_Rule_D_FREIGHT_CHECK_R2_2"><text>-</text></inputEntry>
+        <inputEntry id="InputEntry_Rule_D_FREIGHT_CHECK_R2_3"><text>-</text></inputEntry>
+        <outputEntry id="OutputEntry_Rule_D_FREIGHT_CHECK_R2_0"><text>"FREIGHT_SURCHARGE"</text></outputEntry>
+        <outputEntry id="OutputEntry_Rule_D_FREIGHT_CHECK_R2_1"><text>"Toàn bộ hàng nặng — phụ thu phí vận chuyển"</text></outputEntry>
+      </rule>
+      <rule id="Rule_D_FREIGHT_CHECK_R3">
+        <description>Some fragile items in list (some/satisfies L3)</description>
+        <inputEntry id="InputEntry_Rule_D_FREIGHT_CHECK_R3_0"><text>-</text></inputEntry>
+        <inputEntry id="InputEntry_Rule_D_FREIGHT_CHECK_R3_1"><text>some item in items satisfies item.type = "fragile"</text></inputEntry>
+        <inputEntry id="InputEntry_Rule_D_FREIGHT_CHECK_R3_2"><text>-</text></inputEntry>
+        <inputEntry id="InputEntry_Rule_D_FREIGHT_CHECK_R3_3"><text>-</text></inputEntry>
+        <outputEntry id="OutputEntry_Rule_D_FREIGHT_CHECK_R3_0"><text>"SPECIAL_HANDLING"</text></outputEntry>
+        <outputEntry id="OutputEntry_Rule_D_FREIGHT_CHECK_R3_1"><text>"Có item dễ vỡ trong danh sách"</text></outputEntry>
+      </rule>
+      <rule id="Rule_D_FREIGHT_CHECK_R4">
+        <description>Customer name not null and not blank</description>
+        <inputEntry id="InputEntry_Rule_D_FREIGHT_CHECK_R4_0"><text>-</text></inputEntry>
+        <inputEntry id="InputEntry_Rule_D_FREIGHT_CHECK_R4_1"><text>-</text></inputEntry>
+        <inputEntry id="InputEntry_Rule_D_FREIGHT_CHECK_R4_2"><text>customerName != null and customerName != ""</text></inputEntry>
+        <inputEntry id="InputEntry_Rule_D_FREIGHT_CHECK_R4_3"><text>&gt; 0</text></inputEntry>
+        <outputEntry id="OutputEntry_Rule_D_FREIGHT_CHECK_R4_0"><text>"STANDARD"</text></outputEntry>
+        <outputEntry id="OutputEntry_Rule_D_FREIGHT_CHECK_R4_1"><text>"Vận chuyển tiêu chuẩn"</text></outputEntry>
+      </rule>
+      <rule id="Rule_D_FREIGHT_CHECK_R5">
+        <description>Heavy total weight range check</description>
+        <inputEntry id="InputEntry_Rule_D_FREIGHT_CHECK_R5_0"><text>-</text></inputEntry>
+        <inputEntry id="InputEntry_Rule_D_FREIGHT_CHECK_R5_1"><text>-</text></inputEntry>
+        <inputEntry id="InputEntry_Rule_D_FREIGHT_CHECK_R5_2"><text>-</text></inputEntry>
+        <inputEntry id="InputEntry_Rule_D_FREIGHT_CHECK_R5_3"><text>[50..500]</text></inputEntry>
+        <outputEntry id="OutputEntry_Rule_D_FREIGHT_CHECK_R5_0"><text>"OVERWEIGHT_CHECK"</text></outputEntry>
+        <outputEntry id="OutputEntry_Rule_D_FREIGHT_CHECK_R5_1"><text>"Cần xác nhận tải trọng"</text></outputEntry>
+      </rule>
+      <rule id="Rule_D_FREIGHT_CHECK_R6">
+        <description>count() of items &gt; 0 (L2)</description>
+        <inputEntry id="InputEntry_Rule_D_FREIGHT_CHECK_R6_0"><text>-</text></inputEntry>
+        <inputEntry id="InputEntry_Rule_D_FREIGHT_CHECK_R6_1"><text>count(items) &gt; 0</text></inputEntry>
+        <inputEntry id="InputEntry_Rule_D_FREIGHT_CHECK_R6_2"><text>-</text></inputEntry>
+        <inputEntry id="InputEntry_Rule_D_FREIGHT_CHECK_R6_3"><text>-</text></inputEntry>
+        <outputEntry id="OutputEntry_Rule_D_FREIGHT_CHECK_R6_0"><text>"HAS_ITEMS"</text></outputEntry>
+        <outputEntry id="OutputEntry_Rule_D_FREIGHT_CHECK_R6_1"><text>"Đơn hàng có ít nhất 1 sản phẩm"</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram id="DMNDiagram_1">
+      <dmndi:DMNShape id="DMNShape_Decision_D_FREIGHT_CHECK" dmnElementRef="Decision_D_FREIGHT_CHECK">
+        <dc:Bounds x="380" y="80" width="180" height="80"/>
+      </dmndi:DMNShape>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>

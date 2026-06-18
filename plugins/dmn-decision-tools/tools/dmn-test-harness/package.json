@@ -1,0 +1,20 @@
+{
+  "name": "dmn-test-harness",
+  "version": "0.1.0",
+  "description": "Minimal test harness for DMN IR test cases (L0–L2 FEEL evaluation)",
+  "license": "MIT",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc"
+  },
+  "dependencies": {
+    "dmn-builder-cli": "file:../dmn-builder-cli"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.4.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

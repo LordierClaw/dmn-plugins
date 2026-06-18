@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions
+  xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/"
+  xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/"
+  xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/"
+  xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/"
+  id="Definitions_Customer_Risk_Approval"
+  name="Customer Risk Approval"
+  namespace="https://example.local/dmn/customer-risk">
+
+  <decision id="Decision_D1_RISK_CHECK" name="Risk Check">
+    <decisionTable id="DecisionTable_D1_RISK_CHECK" hitPolicy="FIRST">
+      <input id="Input_D1_RISK_CHECK_0" label="customerType">
+        <inputExpression id="InputExpression_D1_RISK_CHECK_0" typeRef="string">
+          <text>customerType</text>
+        </inputExpression>
+      </input>
+      <input id="Input_D1_RISK_CHECK_1" label="amount">
+        <inputExpression id="InputExpression_D1_RISK_CHECK_1" typeRef="number">
+          <text>amount</text>
+        </inputExpression>
+      </input>
+      <output id="Output_D1_RISK_CHECK_resultCode" name="resultCode" typeRef="string"/>
+      <output id="Output_D1_RISK_CHECK_reason" name="reason" typeRef="string"/>
+      <rule id="Rule_D1_RISK_CHECK_R1">
+        <description>VIP customer within limit — approve</description>
+        <inputEntry id="InputEntry_Rule_D1_RISK_CHECK_R1_0"><text>"VIP"</text></inputEntry>
+        <inputEntry id="InputEntry_Rule_D1_RISK_CHECK_R1_1"><text>&lt;= 100000000</text></inputEntry>
+        <outputEntry id="OutputEntry_Rule_D1_RISK_CHECK_R1_0"><text>"FINAL"</text></outputEntry>
+        <outputEntry id="OutputEntry_Rule_D1_RISK_CHECK_R1_1"><text>"VIP approved"</text></outputEntry>
+      </rule>
+      <rule id="Rule_D1_RISK_CHECK_R2">
+        <description>Standard customer, check amount</description>
+        <inputEntry id="InputEntry_Rule_D1_RISK_CHECK_R2_0"><text>"STANDARD"</text></inputEntry>
+        <inputEntry id="InputEntry_Rule_D1_RISK_CHECK_R2_1"><text>&lt;= 50000000</text></inputEntry>
+        <outputEntry id="OutputEntry_Rule_D1_RISK_CHECK_R2_0"><text>"FINAL"</text></outputEntry>
+        <outputEntry id="OutputEntry_Rule_D1_RISK_CHECK_R2_1"><text>"Standard approved"</text></outputEntry>
+      </rule>
+      <rule id="Rule_D1_RISK_CHECK_R3">
+        <description>Any customer exceeding limit</description>
+        <inputEntry id="InputEntry_Rule_D1_RISK_CHECK_R3_0"><text>-</text></inputEntry>
+        <inputEntry id="InputEntry_Rule_D1_RISK_CHECK_R3_1"><text>&gt; 100000000</text></inputEntry>
+        <outputEntry id="OutputEntry_Rule_D1_RISK_CHECK_R3_0"><text>"REJECT"</text></outputEntry>
+        <outputEntry id="OutputEntry_Rule_D1_RISK_CHECK_R3_1"><text>"Exceeds max limit"</text></outputEntry>
+      </rule>
+      <rule id="Rule_D1_RISK_CHECK_R4">
+        <description>Null/unknown customer type</description>
+        <inputEntry id="InputEntry_Rule_D1_RISK_CHECK_R4_0"><text>null</text></inputEntry>
+        <inputEntry id="InputEntry_Rule_D1_RISK_CHECK_R4_1"><text>-</text></inputEntry>
+        <outputEntry id="OutputEntry_Rule_D1_RISK_CHECK_R4_0"><text>"REJECT"</text></outputEntry>
+        <outputEntry id="OutputEntry_Rule_D1_RISK_CHECK_R4_1"><text>"Unknown customer type"</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram id="DMNDiagram_1">
+      <dmndi:DMNShape id="DMNShape_Decision_D1_RISK_CHECK" dmnElementRef="Decision_D1_RISK_CHECK">
+        <dc:Bounds x="380" y="80" width="180" height="80"/>
+      </dmndi:DMNShape>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>

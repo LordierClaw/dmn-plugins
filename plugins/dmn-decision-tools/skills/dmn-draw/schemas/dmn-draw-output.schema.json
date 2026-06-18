@@ -1,0 +1,43 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://dmn-platform/schemas/dmn-draw-output.schema.json",
+  "title": "DmnDrawOutput",
+  "description": "Schema for the structured output/report produced by the dmn-draw skill.",
+  "type": "object",
+  "required": ["status", "files", "validation"],
+  "properties": {
+    "status": { "type": "string", "enum": ["OK", "PARTIAL", "FAILED"] },
+    "modelName": { "type": "string" },
+    "files": {
+      "type": "object",
+      "properties": {
+        "simpleYaml": { "type": "string", "description": "Path to out/dmn.simple.yaml" },
+        "dmnIr": { "type": "string", "description": "Path to out/dmn-ir.json" },
+        "generatedDmn": { "type": "string", "description": "Path to out/generated.dmn" },
+        "previewMd": { "type": "string", "description": "Path to out/preview.md" }
+      }
+    },
+    "validation": {
+      "type": "object",
+      "properties": {
+        "irSchema": { "type": "string", "enum": ["PASS", "FAIL", "NOT_RUN"] },
+        "graph": { "type": "string", "enum": ["PASS", "FAIL", "NOT_RUN"] },
+        "feel": { "type": "string", "enum": ["PASS", "WARN", "NOT_RUN"] },
+        "xmlRoundtrip": { "type": "string", "enum": ["PASS", "FAIL", "NOT_RUN"] },
+        "dmnJsRender": { "type": "string", "enum": ["PASS", "FAIL", "NOT_RUN", "MANUAL"] }
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "warnings": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "errors": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

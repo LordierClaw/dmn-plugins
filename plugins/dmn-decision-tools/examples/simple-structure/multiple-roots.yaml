@@ -1,0 +1,83 @@
+name: Order Processing — Multiple Independent Roots
+namespace: https://example.local/dmn/multiple-roots
+feelDialect: camunda-like
+roots:
+  - D_PRICE_DECISION
+  - D_ROUTING_DECISION
+  - D_NOTIFICATION_DECISION
+
+decisions:
+  D_PRICE_DECISION:
+    name: Price Decision
+    hitPolicy: FIRST
+    inputs:
+      - orderType: orderType:string
+      - quantity: quantity:number
+    outputs:
+      - discount:number
+      - priceCategory:string
+    rules:
+      - id: R1
+        when:
+          orderType: '"BULK"'
+          quantity: '>= 100'
+        then:
+          discount: '0.2'
+          priceCategory: '"BULK_DISCOUNT"'
+      - id: R2
+        when:
+          orderType: '"RETAIL"'
+          quantity: '-'
+        then:
+          discount: '0'
+          priceCategory: '"RETAIL"'
+
+  D_ROUTING_DECISION:
+    name: Routing Decision
+    hitPolicy: FIRST
+    inputs:
+      - deliveryZone: deliveryZone:string
+      - priority: priority:string
+    outputs:
+      - warehouse:string
+      - estimatedDays:number
+    rules:
+      - id: R1
+        when:
+          deliveryZone: '"NORTH"'
+          priority: '"EXPRESS"'
+        then:
+          warehouse: '"HN_EXPRESS"'
+          estimatedDays: '1'
+      - id: R2
+        when:
+          deliveryZone: '"SOUTH"'
+          priority: '-'
+        then:
+          warehouse: '"HCM_STANDARD"'
+          estimatedDays: '3'
+
+  D_NOTIFICATION_DECISION:
+    name: Notification Decision
+    hitPolicy: FIRST
+    inputs:
+      - customerPreference: customerPreference:string
+      - orderValue: orderValue:number
+    outputs:
+      - channel:string
+      - template:string
+    rules:
+      - id: R1
+        when:
+          customerPreference: '"SMS"'
+          orderValue: '> 1000000'
+        then:
+          channel: '"SMS"'
+          template: '"HIGH_VALUE_SMS"'
+      - id: R2
+        when:
+          customerPreference: '-'
+          orderValue: '-'
+        then:
+          channel: '"EMAIL"'
+          template: '"STANDARD_EMAIL"'

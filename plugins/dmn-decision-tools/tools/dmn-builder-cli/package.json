@@ -1,0 +1,33 @@
+{
+  "name": "dmn-builder-cli",
+  "version": "0.1.0",
+  "description": "Deterministic DMN IR → DMN XML converter and validator CLI",
+  "license": "MIT",
+  "main": "dist/lib.js",
+  "bin": {
+    "dmn-builder": "./bin/dmn-builder"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "node --test dist/test/*.test.js",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "commander": "^12.1.0",
+    "js-yaml": "^4.1.0"
+  },
+  "optionalDependencies": {
+    "dmn-moddle": "^10.0.0"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.4.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
